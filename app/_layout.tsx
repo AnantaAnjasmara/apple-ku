@@ -6,7 +6,7 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export const unstable_settings = {
-  anchor: '(tabs)',
+  initialRouteName: '(tabs)',
 };
 
 export default function RootLayout() {
@@ -15,8 +15,20 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
+  
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        
+        <Stack.Screen 
+          name="product/[id]" 
+          options={{ 
+            title: 'Detail Produk',
+            headerBackTitle: 'Kembali',
+            headerTintColor: '#007AFF', 
+          }} 
+        />
+
+
+        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Info' }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
